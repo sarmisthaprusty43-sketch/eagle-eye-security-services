@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Eagle Eye Security Services | Urgent Hiring</title>
+  <!-- Bootstrap 5 + Icons + Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      scroll-behavior: smooth;
+    }
+
+    /* custom transitions & animations */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.appear {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .btn-glow {
+      transition: all 0.2s ease;
+    }
+
+    .btn-glow:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 20px -5px rgba(220, 53, 69, 0.4);
+    }
+
+    .hero-bg {
+      background: linear-gradient(135deg, #0b2b26 0%, #1e4a3b 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg::before {
+      content: "🚨";
+      font-size: 240px;
+      position: absolute;
+      bottom: -60px;
+      right: -40px;
+      opacity: 0.05;
+      pointer-events: none;
+    }
+
+    .table-responsive-stack {
+      border-radius: 20px;
+      overflow-x: auto;
+    }
+
+    .salary-table th {
+      background-color: #1e3a2f;
+      color: white;
+      font-weight: 600;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .salary-table td {
+      vertical-align: middle;
+      font-size: 0.85rem;
+    }
+
+    .doc-table th {
+      background-color: #2c3e2f;
+      color: white;
+    }
+
+    .contact-card {
+      background: #ffffffdd;
+      backdrop-filter: blur(2px);
+      border-left: 5px solid #dc3545;
+    }
+
+    .section-title {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1.2rem;
+      font-weight: 700;
+    }
+
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: #dc3545;
+      border-radius: 4px;
+    }
+
+    .bg-soft-light {
+      background-color: #ffffff;
+      border-radius: 1.5rem;
+    }
+
+    footer a {
+      transition: color 0.2s;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #f8c7c7 !important;
+      text-decoration: underline;
+    }
+
+    /* sticky contact pill */
+    .sticky-contact {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1030;
+      background: #dc3545;
+      border-radius: 60px;
+      padding: 10px 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s;
+    }
+
+    .sticky-contact:hover {
+      background: #b02a37;
+      transform: scale(1.03);
+    }
+
+    .sticky-contact a {
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .salary-table th, .salary-table td {
+        font-size: 0.7rem;
+        padding: 0.5rem;
+      }
+      .section-title:after {
+        width: 40px;
+      }
+      .sticky-contact {
+        padding: 8px 16px;
+        bottom: 16px;
+        right: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING ACTION BUTTON (CALL) -->
+<div class="sticky-contact">
+  <a href="tel:+917205686886" class="text-white">
+    <i class="fas fa-phone-alt"></i> <span>Call Now</span>
+  </a>
+</div>
+
+<!-- NAVBAR (simple modular) -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top py-2">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">
+      <i class="fas fa-shield-alt text-danger me-2"></i> Eagle Eye Security
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#docs">Documents</a></li>
+        <li class="nav-item"><a class="nav-link" href="#vacancies">Vacancies</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION with urgent hiring banner -->
+<section id="home" class="hero-bg text-white py-5">
+  <div class="container py-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8 fade-up" id="heroTitle">
+        <div class="badge bg-danger mb-3 px-4 py-2 fs-6 rounded-pill">
+          <i class="fas fa-bell me-1"></i> URGENT HIRING – JOIN IMMEDIATELY!
+        </div>
+        <h1 class="display-4 fw-bold">M/S Eagle Eye Security Services <br> & Manpower Management</h1>
+        <p class="lead mt-3 fs-4">✅ Freshers & Experienced Candidates Welcome<br>📢 Limited vacancies — Immediate joining for selected candidates</p>
+        <div class="mt-4">
+          <a href="#vacancies" class="btn btn-danger btn-lg btn-glow me-3 rounded-pill px-4"><i class="fas fa-briefcase"></i> View Openings</a>
+          <a href="tel:+917205686886" class="btn btn-outline-light btn-lg rounded-pill px-4"><i class="fas fa-headset"></i> Call Recruiter</a>
+        </div>
+        <div class="mt-4 d-flex flex-wrap gap-3">
+          <div><i class="fas fa-check-circle text-warning"></i> Data Entry</div>
+          <div><i class="fas fa-check-circle text-warning"></i> Marketing</div>
+          <div><i class="fas fa-check-circle text-warning"></i> Security</div>
+          <div><i class="fas fa-check-circle text-warning"></i> Housekeeping</div>
+          <div><i class="fas fa-check-circle text-warning"></i> Cook & Waiters</div>
+        </div>
+      </div>
+      <div class="col-lg-4 text-lg-end text-center fade-up">
+        <div class="bg-white bg-opacity-10 rounded-4 p-4 backdrop-blur-sm">
+          <i class="fas fa-id-card fa-3x mb-2"></i>
+          <p class="mb-0 fw-semibold">Reg. No.: 498/2014</p>
+          <hr class="border-light opacity-50">
+          <p class="mb-0 small"><i class="fas fa-map-marker-alt me-1"></i> At-Binoba Nagar, Near PM K.V., Puri-2</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container my-5">
+  <!-- COMPANY ADDRESS & QUICK INFO - modular card -->
+  <div class="row g-4 mb-5 fade-up" id="companyInfo">
+    <div class="col-md-6">
+      <div class="card border-0 shadow-sm rounded-4 h-100 card-hover">
+        <div class="card-body p-4">
+          <div class="d-flex align-items-center mb-3">
+            <i class="fas fa-building fa-2x text-danger me-3"></i>
+            <h3 class="card-title fw-bold mb-0">Official Address</h3>
+          </div>
+          <p class="mb-2"><i class="fas fa-location-dot text-danger me-2"></i> At-Binoba Nagar, Near PM K.V., Puri-2, Odisha</p>
+          <p class="mb-2"><i class="fas fa-registered text-danger me-2"></i> Registration No: 498/2014</p>
+          <p class="mb-0"><i class="fas fa-clock text-danger me-2"></i> Office Hours: Mon-Sat (9AM - 6PM)</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card border-0 shadow-sm rounded-4 h-100 card-hover">
+        <div class="card-body p-4">
+          <div class="d-flex align-items-center mb-3">
+            <i class="fas fa-user-tie fa-2x text-danger me-3"></i>
+            <h3 class="card-title fw-bold mb-0">Contact Person</h3>
+          </div>
+          <p class="mb-2"><i class="fas fa-user-circle me-2 text-secondary"></i> Office Assistant: Sarmistha Prusty</p>
+          <p class="mb-2"><i class="fas fa-phone-alt me-2 text-success"></i> Mobile: <a href="tel:+917205686886" class="text-decoration-none">+91 72056 86886</a></p>
+          <p class="mb-2"><i class="fas fa-phone-office me-2 text-success"></i> Landline: 067524-56699</p>
+          <p class="mb-0"><i class="fas fa-envelope me-2 text-primary"></i> Email: <a href="mailto:careers@eagleeyesecurity.co.in" class="text-decoration-none">careers@eagleeyesecurity.co.in</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MESSAGE FOR CANDIDATES - urgent note -->
+  <div class="alert alert-warning border-start border-4 border-danger rounded-4 shadow-sm fade-up" role="alert">
+    <div class="d-flex align-items-center">
+      <i class="fas fa-comment-dots fa-2x me-3 text-danger"></i>
+      <div>
+        <strong>Interested candidates can reply "Interested" or message us directly!</strong><br>
+        📞 Contact us today and start your career journey. Walk-in interviews available.
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCUMENTS REQUIRED SECTION (modular table) -->
+  <div class="mt-5 fade-up" id="docs">
+    <div class="d-flex align-items-center gap-3 mb-4">
+      <i class="fas fa-folder-open fa-2x text-danger"></i>
+      <h2 class="section-title mb-0">Documents Required for Registration</h2>
+    </div>
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+      <div class="table-responsive">
+        <table class="table table-hover doc-table align-middle mb-0">
+          <thead class="bg-dark text-white">
+            <tr>
+              <th>Sl. No.</th>
+              <th>Post</th>
+              <th>Documents Required</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td class="fw-semibold">House Keeping / Room Boy</td><td>Aadhaar Card, Family Aadhaar Card, 2 Passport Size Photos, Ration Card, Bank Passbook, Police Verification Report</td></tr>
+            <tr><td>2</td><td class="fw-semibold">Salesman / Saleswoman</td><td>Aadhaar Card, Family Aadhaar Card, Qualification Certificate, Experience Certificate, 2 Passport Size Photos, Bank Passbook, Police Verification Report</td></tr>
+            <tr><td>3</td><td class="fw-semibold">Security Guard</td><td>Aadhaar Card, Family Aadhaar Card, 2 Passport Size Photos, Ration Card, Bank Passbook, Police Verification Report</td></tr>
+            <tr><td>4</td><td class="fw-semibold">Receptionist / Front Office</td><td>Aadhaar Card, Family Aadhaar Card, Qualification Certificate, Computer Knowledge, 2 Passport Size Photos, Bank Passbook, Police Verification Report</td></tr>
+            <tr><td>5</td><td class="fw-semibold">Accountant</td><td>Aadhaar Card, Family Aadhaar Card, Qualification Certificate, Computer Knowledge, Tally & B.Com, 2 Passport Size Photos, Bank Passbook, Police Verification Report</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="mt-2 text-muted small"><i class="fas fa-info-circle"></i> Police verification report mandatory for all positions.</div>
+  </div>
+
+  <!-- VACANCY & SALARY STRUCTURE - LARGE TABLE (23 positions) -->
+  <div class="mt-5 fade-up" id="vacancies">
+    <div class="d-flex align-items-center gap-3 mb-4 flex-wrap">
+      <i class="fas fa-chart-line fa-2x text-danger"></i>
+      <h2 class="section-title mb-0">Vacancy List & Salary Structure</h2>
+      <span class="badge bg-danger rounded-pill px-3 py-2">23+ Roles</span>
+    </div>
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+      <div class="table-responsive-stack">
+        <table class="table table-bordered table-striped salary-table mb-0">
+          <thead>
+            <tr class="text-center align-middle">
+              <th>#</th>
+              <th>Position</th>
+              <th>Criteria / Eligibility</th>
+              <th>Age</th>
+              <th colspan="3">🍽️ WITH Fooding & Accommodation</th>
+              <th colspan="3">🏠 WITHOUT Fooding & Accommodation</th>
+            </tr>
+            <tr class="text-center bg-secondary bg-opacity-10">
+              <th></th><th></th><th></th><th></th>
+              <th>8 Hrs</th><th>10 Hrs</th><th>12 Hrs</th>
+              <th>8 Hrs</th><th>10 Hrs</th><th>12 Hrs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Data exactly as per 23 rows from the source -->
+            <tr><td>1</td><td class="fw-bold">Front Office Manager</td><td>Graduation, PGDCA, Hotel Management, 3-5 Years Exp</td><td>25-45</td><td>₹11,000</td><td>₹13,000</td><td>₹15,000</td><td>₹12,000</td><td>₹14,000</td><td>₹16,000</td></tr>
+            <tr><td>2</td><td class="fw-bold">Front Office Executive</td><td>Graduation, PGDCA, 1-3 Years Exp</td><td>21-35</td><td>₹10,000</td><td>₹12,000</td><td>₹14,000</td><td>₹11,000</td><td>₹13,000</td><td>₹15,000</td></tr>
+            <tr><td>3</td><td class="fw-bold">Accountant</td><td>B.Com, Tally & Computer Knowledge</td><td>18-35</td><td>₹10,000</td><td>₹12,000</td><td>₹13,000</td><td>₹12,000</td><td>₹14,000</td><td>₹16,000</td></tr>
+            <tr><td>4</td><td class="fw-bold">Marketing Executive</td><td>Bachelor's in Marketing/Business Administration or Related</td><td>21-35</td><td>₹10,000</td><td>₹12,000</td><td>₹14,000</td><td>₹11,000</td><td>₹13,000</td><td>₹15,000</td></tr>
+            <tr><td>5</td><td class="fw-bold">Receptionist</td><td>Graduation, PGDCA, Good Communication Skill</td><td>18-35</td><td>₹9,000</td><td>₹11,000</td><td>₹13,000</td><td>₹10,000</td><td>₹12,000</td><td>₹14,000</td></tr>
+            <tr><td>6</td><td class="fw-bold">D.E.O.</td><td>Graduation, PGDCA</td><td>18-40</td><td>₹8,000</td><td>₹10,000</td><td>₹12,000</td><td>₹9,000</td><td>₹11,000</td><td>₹13,000</td></tr>
+            <tr><td>7</td><td class="fw-bold">Housekeeping Supervisor</td><td>1-3 Years Experience</td><td>21-45</td><td>₹9,000</td><td>₹11,000</td><td>₹13,000</td><td>₹10,000</td><td>₹12,000</td><td>₹14,000</td></tr>
+            <tr><td>8</td><td class="fw-bold">Store Keeper</td><td>10th +2</td><td>18-35</td><td>₹9,000</td><td>₹11,000</td><td>₹13,000</td><td>₹10,000</td><td>₹12,000</td><td>₹14,000</td></tr>
+            <tr><td>9</td><td class="fw-bold">Front Office</td><td>Graduation, PGDCA</td><td>18-35</td><td>₹9,000</td><td>₹11,000</td><td>₹13,000</td><td>₹10,000</td><td>₹12,000</td><td>₹14,000</td></tr>
+            <tr><td>10</td><td class="fw-bold">Office Assistant</td><td>10th Pass</td><td>18-35</td><td>₹8,000</td><td>₹10,000</td><td>₹12,000</td><td>₹10,000</td><td>₹12,000</td><td>₹14,000</td></tr>
+            <tr><td>11</td><td class="fw-bold">Tandoori Cook</td><td>2-5 Years Experience</td><td>10-40</td><td>₹12,000</td><td>₹14,000</td><td>₹16,000</td><td>₹11,000</td><td>₹13,000</td><td>₹15,000</td></tr>
+            <tr><td>12</td><td class="fw-bold">Indian Cook</td><td>2-5 Years Experience</td><td>20-45</td><td>₹10,000</td><td>₹12,000</td><td>₹14,000</td><td>₹11,000</td><td>₹13,000</td><td>₹15,000</td></tr>
+            <tr><td>13</td><td class="fw-bold">Café Cook</td><td>1-3 Years Experience</td><td>18-40</td><td>₹10,000</td><td>₹12,000</td><td>₹14,000</td><td>₹11,000</td><td>₹13,000</td><td>₹15,000</td></tr>
+            <tr><td>14</td><td class="fw-bold">Salesman</td><td>10th Pass, Fresher, Good Communication Skill</td><td>18-35</td><td>₹8,000</td><td>₹10,000</td><td>₹12,000</td><td>₹10,000</td><td>₹12,000</td><td>₹14,000</td></tr>
+            <tr><td>15</td><td class="fw-bold">Waiter</td><td>10th Pass</td><td>18-40</td><td>₹8,000</td><td>₹10,000</td><td>₹12,000</td><td>₹10,000</td><td>₹12,000</td><td>₹14,000</td></tr>
+            <tr><td>16</td><td class="fw-bold">Bakery Man</td><td>8th Pass, 1-3 Years Experience</td><td>18-45</td><td>₹7,000</td><td>₹9,000</td><td>₹11,000</td><td>₹8,000</td><td>₹10,000</td><td>₹12,000</td></tr>
+            <tr><td>17</td><td class="fw-bold">Room Boy</td><td>8th Pass, Fresher Can Apply</td><td>18-35</td><td>₹8,000</td><td>₹9,000</td><td>₹11,000</td><td>₹9,000</td><td>₹10,000</td><td>₹12,000</td></tr>
+            <tr><td>18</td><td class="fw-bold">Housekeeping</td><td>Basic Knowledge of Cleaning</td><td>18-40</td><td>₹8,000</td><td>₹9,000</td><td>₹11,000</td><td>₹9,000</td><td>₹11,000</td><td>₹13,000</td></tr>
+            <tr><td>19</td><td class="fw-bold">Sweeper</td><td>Fresher Can Apply</td><td>18-45</td><td>₹7,000</td><td>₹9,000</td><td>₹11,000</td><td>₹8,000</td><td>₹10,000</td><td>₹12,000</td></tr>
+            <tr><td>20</td><td class="fw-bold">Petrol Pump Attendant</td><td>10th Pass, Fresher Can Apply</td><td>18-40</td><td>₹7,000</td><td>₹9,000</td><td>₹11,000</td><td>₹8,000</td><td>₹10,000</td><td>₹12,000</td></tr>
+            <tr><td>21</td><td class="fw-bold">Gardener</td><td>1-3 Years Experience</td><td>18-50</td><td>₹10,000</td><td>₹12,000</td><td>₹14,000</td><td>₹12,000</td><td>₹14,000</td><td>₹16,000</td></tr>
+            <tr><td>22</td><td class="fw-bold">Assistant Gardener</td><td>Fresher Can Apply</td><td>18-40</td><td>₹7,000</td><td>₹9,000</td><td>₹11,000</td><td>₹8,000</td><td>₹10,000</td><td>₹12,000</td></tr>
+            <tr><td>23</td><td class="fw-bold">Security Guard</td><td>10th Pass, Knowledge of Basic Security</td><td>20-45</td><td>₹9,000</td><td>₹11,000</td><td>₹13,000</td><td>₹10,000</td><td>₹12,000</td><td>₹14,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="mt-3 text-center text-muted small"><i class="fas fa-clock"></i> Shifts available: 8hrs, 10hrs, 12hrs. Salary mentioned per month. Fooding & accommodation options available.</div>
+  </div>
+
+  <!-- CONTACT MODULE + EXTRA VACANCIES NOTE -->
+  <div class="mt-5 row g-4 fade-up" id="contact">
+    <div class="col-lg-7">
+      <div class="card border-0 shadow rounded-4 h-100 p-4 contact-card">
+        <h3 class="fw-bold"><i class="fas fa-address-card text-danger me-2"></i> Apply Immediately</h3>
+        <p class="mt-2">📢 <strong>Many more vacancies available!</strong> Walk-in interview at our Puri office. Bring documents for registration.</p>
+        <div class="row mt-3">
+          <div class="col-md-6">
+            <ul class="list-unstyled">
+              <li class="mb-2"><i class="fas fa-phone-alt text-success me-2"></i> <strong>+91 72056 86886</strong></li>
+              <li class="mb-2"><i class="fas fa-phone-office text-success me-2"></i> 067524-56699</li>
+              <li class="mb-2"><i class="fas fa-envelope text-primary me-2"></i> careers@eagleeyesecurity.co.in</li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <p><i class="fas fa-map-pin text-danger me-2"></i> At-Binoba Nagar, Near PM K.V., Puri-2<br> Landmark: Near PM K.V. School</p>
+          </div>
+        </div>
+        <div class="mt-3">
+          <a href="mailto:careers@eagleeyesecurity.co.in?subject=Job%20Application%20-%20Interested" class="btn btn-danger rounded-pill px-4 me-2"><i class="fas fa-paper-plane"></i> Send "Interested" Email</a>
+          <a href="tel:+917205686886" class="btn btn-outline-dark rounded-pill px-4"><i class="fas fa-phone"></i> Call Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card border-0 shadow rounded-4 bg-white p-4 text-center">
+        <i class="fas fa-users fa-3x text-danger mb-2"></i>
+        <h5 class="fw-bold">Walk-in Details</h5>
+        <p>Mon to Sat | 10 AM – 4 PM<br>Immediate document verification & interview.</p>
+        <hr>
+        <small class="text-muted">📌 Office Assistant Sarmistha Prusty will assist you.</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white mt-5 pt-5 pb-3">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-5">
+        <h5><i class="fas fa-shield-alt me-2"></i> Eagle Eye Security Services & Manpower Management</h5>
+        <p class="small text-white-50">Reg No: 498/2014 | Trusted manpower & security solutions in Puri since 2014.</p>
+      </div>
+      <div class="col-md-4">
+        <h6>Quick Links</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#home" class="text-white-50 text-decoration-none">Home</a></li>
+          <li><a href="#docs" class="text-white-50 text-decoration-none">Documents Required</a></li>
+          <li><a href="#vacancies" class="text-white-50 text-decoration-none">Salary Structure</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h6>Connect</h6>
+        <p class="small mb-1"><i class="fas fa-phone-alt"></i> +91 7205686886</p>
+        <p class="small"><i class="fas fa-envelope"></i> careers@eagleeyesecurity.co.in</p>
+        <div class="d-flex gap-3">
+          <a href="#" class="text-white-50"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-white-50"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <hr class="bg-secondary">
+    <p class="text-center small text-white-50 mb-0">© 2025 M/S Eagle Eye Security Services | Immediate Hiring Drive</p>
+  </div>
+</footer>
+
+<!-- Bootstrap JS & Scroll Animation -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Intersection Observer for fade-up transitions
+  const fadeElements = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('appear');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
+  fadeElements.forEach(el => observer.observe(el));
+  // manual trigger for elements already visible
+  setTimeout(() => {
+    fadeElements.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 100) el.classList.add('appear');
+    });
+  }, 200);
+</script>
+</body>
+</html>
